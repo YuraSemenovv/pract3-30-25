@@ -38,3 +38,15 @@ class MachineTest(unittest.TestCase):
     def test_not_uses_indirect_source_and_destination(self):
         machine = execute_fixture(Path(__file__).with_name("not.json"))
         self.assertEqual(list(machine.dump(100, 102).values()), [42, -43, 42])
+
+    def test_in_place_vector_examples(self):
+        examples = Path(__file__).resolve().parents[1] / "examples"
+        expected = (
+            [-1, -2, -8, -129, -256],
+            [-3, -5, -9, -17, -33],
+            [-86, -171, -128, -255, -1],
+        )
+        for index, result in enumerate(expected, 1):
+            with self.subTest(example=index):
+                machine = execute_fixture(examples / f"vector{index}.json")
+                self.assertEqual(list(machine.dump(160, 164).values()), result)

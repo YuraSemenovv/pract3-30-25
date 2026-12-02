@@ -1,0 +1,23 @@
+[
+  {"op": "load", "reg": 0, "value": 160},
+  {"op": "load", "reg": 1, "value": 160},
+  {"op": "load", "reg": 6, "value": 2},
+  {"op": "write", "src": 6, "base": 0, "offset": 0},
+  {"op": "load", "reg": 2, "value": 161},
+  {"op": "load", "reg": 6, "value": 4},
+  {"op": "write", "src": 6, "base": 0, "offset": 1},
+  {"op": "load", "reg": 3, "value": 162},
+  {"op": "load", "reg": 6, "value": 8},
+  {"op": "write", "src": 6, "base": 0, "offset": 2},
+  {"op": "load", "reg": 4, "value": 163},
+  {"op": "load", "reg": 6, "value": 16},
+  {"op": "write", "src": 6, "base": 0, "offset": 3},
+  {"op": "load", "reg": 5, "value": 164},
+  {"op": "load", "reg": 6, "value": 32},
+  {"op": "write", "src": 6, "base": 0, "offset": 4},
+  {"op": "not", "src_addr": 1, "base": 0, "offset": 0},
+  {"op": "not", "src_addr": 2, "base": 0, "offset": 1},
+  {"op": "not", "src_addr": 3, "base": 0, "offset": 2},
+  {"op": "not", "src_addr": 4, "base": 0, "offset": 3},
+  {"op": "not", "src_addr": 5, "base": 0, "offset": 4}
+]
