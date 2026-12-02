@@ -16,6 +16,6 @@
 Требуется Python 3.10 или новее. Тесты запускаются командой `run.bat test`
 или `python -m unittest discover -s tests -v`.
 
-На первом этапе команда
-`python -m src.assembler tests/spec.json out/spec.bin --test`
-выводит промежуточные поля. Выходной путь принят для следующего этапа.
+Команда `python -m src.assembler tests/spec.json out/spec.bin --test`
+записывает бинарный файл, печатает число команд и по пять байтов на команду.
+Флаг `--ir` выводит поля A, B, C и D без записи файла.

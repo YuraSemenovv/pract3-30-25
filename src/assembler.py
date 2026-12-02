@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from src.codec import encode, hex_bytes
 from src.isa import Instruction, SPECS
 
 
@@ -47,14 +48,23 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--test", action="store_true")
+    parser.add_argument("--ir", action="store_true")
     args = parser.parse_args()
     try:
         program = parse_program(args.source)
+        if args.ir:
+            for instruction in program:
+                print(instruction.describe())
+            return
+        encoded = [encode(instruction) for instruction in program]
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_bytes(b"".join(encoded))
     except (OSError, ValueError) as error:
         parser.exit(1, f"Ошибка: {error}\n")
+    print(f"Ассемблировано команд: {len(program)}")
     if args.test:
-        for instruction in program:
-            print(instruction.describe())
+        for word in encoded:
+            print(hex_bytes(word))
 
 
 if __name__ == "__main__":
