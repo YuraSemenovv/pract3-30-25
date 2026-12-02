@@ -34,3 +34,7 @@ class MachineTest(unittest.TestCase):
     def test_incomplete_program_is_rejected(self):
         with self.assertRaises(ValueError):
             Machine(b"\x05")
+
+    def test_not_uses_indirect_source_and_destination(self):
+        machine = execute_fixture(Path(__file__).with_name("not.json"))
+        self.assertEqual(list(machine.dump(100, 102).values()), [42, -43, 42])

@@ -1,0 +1,8 @@
+[
+  {"op": "load", "reg": 0, "value": 100},
+  {"op": "load", "reg": 1, "value": 42},
+  {"op": "write", "src": 1, "base": 0, "offset": 0},
+  {"op": "not", "src_addr": 0, "base": 0, "offset": 1},
+  {"op": "load", "reg": 2, "value": 101},
+  {"op": "not", "src_addr": 2, "base": 0, "offset": 2}
+]

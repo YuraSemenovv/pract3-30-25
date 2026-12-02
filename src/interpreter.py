@@ -27,6 +27,7 @@ class Machine:
             "load": self.load,
             "read": self.read,
             "write": self.write,
+            "not": self.invert,
         }
 
     def cell(self, address):
@@ -51,14 +52,17 @@ class Machine:
         """Записать регистр по адресу база плюс смещение."""
         self.set_cell(self.registers[base] + offset, self.registers[src])
 
+    def invert(self, src_addr, base, offset):
+        """Прочитать операнд до записи, в том числе при совпадении адресов."""
+        operand = self.cell(self.registers[src_addr])
+        self.set_cell(self.registers[base] + offset, ~operand)
+
     def run(self):
         """Считать, декодировать и выполнить команды из общей памяти."""
         for pc in range(0, self.code_size, INSTRUCTION_BYTES):
             try:
                 instruction = decode(self.fetch(pc))
-                operation = self.operations.get(instruction.name)
-                if operation is None:
-                    raise ValueError(f"Команда {instruction.name} недоступна")
+                operation = self.operations[instruction.name]
                 operation(*instruction.fields)
             except ValueError as error:
                 raise ValueError(f"Адрес команды {pc}: {error}") from error
